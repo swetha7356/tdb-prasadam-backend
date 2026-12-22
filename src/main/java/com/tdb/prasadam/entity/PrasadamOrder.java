@@ -51,6 +51,9 @@ public class PrasadamOrder {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    @Column(name = "cancelled_at")
+    private Instant cancelledAt;
+
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("id")
     private List<OrderLine> lines = new ArrayList<>();
@@ -75,6 +78,16 @@ public class PrasadamOrder {
         line.setOrder(this);
         lines.add(line);
         totalAmount = totalAmount.add(line.getLineTotal());
+    }
+
+    /** Marks the order cancelled. Its quantities stop counting towards the daily limit and the report. */
+    public void cancel(Instant now) {
+        this.status = OrderStatus.CANCELLED;
+        this.cancelledAt = now;
+    }
+
+    public Instant getCancelledAt() {
+        return cancelledAt;
     }
 
     public Long getId() {

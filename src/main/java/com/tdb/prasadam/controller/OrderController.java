@@ -37,6 +37,14 @@ public class OrderController {
         return orderService.placeOrder(request);
     }
 
+    @PostMapping("/{id}/cancel")
+    @Operation(summary = "Cancel an order (staff); cancelling twice returns the cancelled order")
+    @ApiResponse(responseCode = "404", description = "Order not found")
+    @ApiResponse(responseCode = "409", description = "Collection date has passed")
+    public OrderResponse cancel(@PathVariable Long id) {
+        return orderService.cancelOrder(id);
+    }
+
     @GetMapping("/{id}")
     @Operation(summary = "Get an order by id")
     @ApiResponse(responseCode = "404", description = "Order not found")

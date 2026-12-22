@@ -70,6 +70,25 @@ public class OrderService {
                 .orElseThrow(() -> ApiException.notFound("ORDER_NOT_FOUND", "Order " + id + " not found"));
     }
 
+    /**
+     * Cancels an order. Cancelling again returns the cancelled order unchanged, so a retried request is safe.
+     * The daily limit is freed automatically because only PLACED orders are counted against it.
+     */
+    @Transactional
+    public OrderResponse cancelOrder(Long id) {
+        PrasadamOrder order = orderRepository.findById(id)
+                .orElseThrow(() -> ApiException.notFound("ORDER_NOT_FOUND", "Order " + id + " not found"));
+        if (order.getStatus() == OrderStatus.CANCELLED) {
+            return OrderResponse.from(order);
+        }
+        if (order.getCollectionDate().isBefore(LocalDate.now(clock))) {
+            throw ApiException.conflict("COLLECTION_DATE_PASSED",
+                    "Order " + id + " was for " + order.getCollectionDate() + " and can no longer be cancelled");
+        }
+        order.cancel(Instant.now(clock));
+        return OrderResponse.from(order);
+    }
+
     /** Pages through a temple's orders, sorted by id so every page is stable and pages never overlap. */
     @Transactional(readOnly = true)
     public PageResponse<OrderSummary> searchOrders(String templeCode, LocalDate collectionDate, OrderStatus status,
