@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: p2-1
+      author: candidate
+      comment: Indexes for the counter staff's order searches, ending in id for the stable sort
+      changes:
+        - createIndex:
+            tableName: prasadam_order
+            indexName: idx_order_temple_date_status
+            columns:
+              - column: { name: temple_code }
+              - column: { name: collection_date }
+              - column: { name: status }
+              - column: { name: id }
+        - createIndex:
+            tableName: prasadam_order
+            indexName: idx_order_temple_phone
+            columns:
+              - column: { name: temple_code }
+              - column: { name: phone }
+              - column: { name: id }
