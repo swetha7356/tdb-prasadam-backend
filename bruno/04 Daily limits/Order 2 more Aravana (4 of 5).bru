@@ -1,0 +1,30 @@
+meta {
+  name: Order 2 more Aravana (4 of 5)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "templeCode": "{{templeCode}}",
+    "devoteeName": "Lakshmi",
+    "phone": "9123456780",
+    "collectionCounter": "Pamba",
+    "collectionDate": "{{collectionDate}}",
+    "lines": [
+      { "itemId": {{aravanaId}}, "quantity": 2 }
+    ]
+  }
+}
+
+tests {
+  test("201: 2 + 2 = 4 of the daily limit of 5", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

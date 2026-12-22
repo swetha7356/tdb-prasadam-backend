@@ -1,0 +1,31 @@
+meta {
+  name: Order 2 Aravana over the limit
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "templeCode": "{{templeCode}}",
+    "devoteeName": "Lakshmi",
+    "phone": "9123456780",
+    "collectionCounter": "Pamba",
+    "collectionDate": "{{collectionDate}}",
+    "lines": [
+      { "itemId": {{aravanaId}}, "quantity": 2 }
+    ]
+  }
+}
+
+tests {
+  test("P3: limit 5 with 4 ordered, an order for 2 is rejected", function() {
+    expect(res.getStatus()).to.equal(409);
+    expect(res.getBody().error).to.equal("DAILY_LIMIT_EXCEEDED");
+  });
+}

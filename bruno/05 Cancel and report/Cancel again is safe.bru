@@ -1,0 +1,18 @@
+meta {
+  name: Cancel again is safe
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/orders/{{orderId}}/cancel
+  body: none
+  auth: none
+}
+
+tests {
+  test("P4: cancelling twice returns the cancelled order, nothing changes", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().status).to.equal("CANCELLED");
+  });
+}
