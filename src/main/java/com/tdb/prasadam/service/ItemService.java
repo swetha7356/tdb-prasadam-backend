@@ -23,7 +23,7 @@ public class ItemService {
     public ItemResponse create(String templeCode, ItemRequest request) {
         requireValidTempleCode(templeCode);
         PrasadamItem item = new PrasadamItem(templeCode, request.name().trim(), request.price(),
-                request.activeOrDefault());
+                request.activeOrDefault(), request.dailyLimit());
         return ItemResponse.from(itemRepository.save(item));
     }
 
@@ -42,7 +42,7 @@ public class ItemService {
     public ItemResponse update(Long id, ItemRequest request) {
         PrasadamItem item = findItem(id);
         boolean active = request.active() == null ? item.isActive() : request.active();
-        item.update(request.name().trim(), request.price(), active);
+        item.update(request.name().trim(), request.price(), active, request.dailyLimit());
         return ItemResponse.from(item);
     }
 
