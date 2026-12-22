@@ -26,6 +26,15 @@ in `pom.xml`). Coverage report: `target/site/jacoco/index.html`.
 GitHub Actions (`.github/workflows/ci.yml`) runs the same `./mvnw verify` on Java 21 for every push to `main`
 and every pull request into `main`; test and coverage reports are kept as the `test-reports` build artifact.
 
+## Try the API with Bruno
+The `bruno/` folder is a [Bruno](https://www.usebruno.com/) collection (plain-text `.bru` files, versioned with the
+code). Start the app, open the `bruno/` folder in Bruno ("Open Collection"), choose the `local` environment and
+run the collection from the top. Each request saves the ids the next ones need, a collection script sets today's
+IST date and a valid collection date, and every request has tests that replay the P1–P4 acceptance criteria:
+the ₹250 total, the inactive item, phone search and page 2, the daily limit (4 + 2 rejected, 4 + 1 accepted),
+cancellation freeing the limit, and the daily report total. Run it against a freshly started app, since the
+in-memory database starts empty.
+
 ## Conventions
 - Schema changes only through Liquibase (`src/main/resources/db/changelog/changes/`);
   Hibernate only validates the schema.
