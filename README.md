@@ -26,10 +26,22 @@ in `pom.xml`). Coverage report: `target/site/jacoco/index.html`.
   Hibernate only validates the schema.
 - Business dates use Indian Standard Time (`Asia/Kolkata`) from an injected `Clock`.
 
+## P1 – Items and Orders API
+Staff manage a temple's items with `POST /temples/{code}/items`, `PUT /items/{id}` (name, price, active flag),
+`GET /temples/{code}/items` and `GET /items/{id}`. Devotees place an order with `POST /orders` (temple code, name,
+phone, collection counter, collection date and item lines); the server prices each line from the database and
+calculates the total, and `GET /orders/{id}` returns it. Orders for inactive items get 409 `ITEM_INACTIVE`. Every
+error uses one JSON body: `{status, error, message, details[], path, timestamp}`.
+
+```bash
+curl -X POST localhost:8080/temples/SBM/items -H "Content-Type: application/json" -d '{"name":"Aravana","price":100}'
+curl -X POST localhost:8080/orders -H "Content-Type: application/json" -d '{"templeCode":"SBM","devoteeName":"Ravi","phone":"9876543210","collectionCounter":"Pamba","collectionDate":"2027-01-10","lines":[{"itemId":1,"quantity":2}]}'
+```
+
 ## Problems and pull requests
 | # | Problem | PR |
 |---|---------|----|
-| P1 | Items and Orders API | _pending_ |
+| P1 | Items and Orders API | [#2](https://github.com/swetha7356/tdb-prasadam-backend/pull/2) |
 | P2 | Order Search | _pending_ |
 | P3 | Daily Limits | _pending_ |
 | P4 | Cancellation and Daily Collection | _pending_ |
