@@ -1,5 +1,7 @@
 # tdb-prasadam-backend
 
+[![CI](https://github.com/swetha7356/tdb-prasadam-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/swetha7356/tdb-prasadam-backend/actions/workflows/ci.yml)
+
 Prasadam (temple food offering) pre-order service for a temple board. Devotees pre-order items
 such as Aravana or Appam and collect them at a temple counter on a chosen date.
 
@@ -20,6 +22,9 @@ springdoc-openapi (Swagger UI), JUnit 5 + MockMvc, JaCoCo.
 ```
 Runs all tests and fails if line or branch coverage drops below 70% (`jacoco.minimum.coverage`
 in `pom.xml`). Coverage report: `target/site/jacoco/index.html`.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the same `./mvnw verify` on Java 21 for every push to `main`
+and every pull request into `main`; the coverage report is kept as the `jacoco-report` build artifact.
 
 ## Conventions
 - Schema changes only through Liquibase (`src/main/resources/db/changelog/changes/`);
