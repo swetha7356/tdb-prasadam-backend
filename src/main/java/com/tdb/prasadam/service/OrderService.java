@@ -3,12 +3,18 @@ package com.tdb.prasadam.service;
 import com.tdb.prasadam.dto.OrderLineRequest;
 import com.tdb.prasadam.dto.OrderRequest;
 import com.tdb.prasadam.dto.OrderResponse;
+import com.tdb.prasadam.dto.OrderSummary;
+import com.tdb.prasadam.dto.PageResponse;
 import com.tdb.prasadam.entity.OrderLine;
+import com.tdb.prasadam.entity.OrderStatus;
+import com.tdb.prasadam.entity.PhoneNumber;
 import com.tdb.prasadam.entity.PrasadamItem;
 import com.tdb.prasadam.entity.PrasadamOrder;
+import com.tdb.prasadam.entity.TempleCode;
 import com.tdb.prasadam.exception.ApiException;
 import com.tdb.prasadam.repository.ItemRepository;
 import com.tdb.prasadam.repository.OrderRepository;
+import com.tdb.prasadam.repository.OrderSpecifications;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -17,11 +23,16 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class OrderService {
+
+    static final int MAX_PAGE_SIZE = 100;
 
     private final OrderRepository orderRepository;
     private final ItemRepository itemRepository;
@@ -56,6 +67,27 @@ public class OrderService {
         return orderRepository.findById(id)
                 .map(OrderResponse::from)
                 .orElseThrow(() -> ApiException.notFound("ORDER_NOT_FOUND", "Order " + id + " not found"));
+    }
+
+    /** Pages through a temple's orders, sorted by id so every page is stable and pages never overlap. */
+    @Transactional(readOnly = true)
+    public PageResponse<OrderSummary> searchOrders(String templeCode, LocalDate collectionDate, OrderStatus status,
+                                                   String phone, int page, int size) {
+        if (!TempleCode.isValid(templeCode)) {
+            throw ApiException.badRequest("INVALID_TEMPLE_CODE", "Temple code must be 2-10 upper-case letters");
+        }
+        if (phone != null && !PhoneNumber.isValid(phone)) {
+            throw ApiException.badRequest("INVALID_PARAMETER", "phone must be a 10-digit Indian mobile number");
+        }
+        if (page < 0 || size < 1 || size > MAX_PAGE_SIZE) {
+            throw ApiException.badRequest("INVALID_PARAMETER",
+                    "page must be 0 or more and size between 1 and " + MAX_PAGE_SIZE);
+        }
+        PageRequest pageRequest = PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "id"));
+        Page<OrderSummary> result = orderRepository
+                .findAll(OrderSpecifications.search(templeCode, collectionDate, status, phone), pageRequest)
+                .map(OrderSummary::from);
+        return PageResponse.from(result);
     }
 
     private Map<Long, PrasadamItem> loadItems(OrderRequest request) {

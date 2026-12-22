@@ -39,10 +39,21 @@ public abstract class ApiTestSupport {
     }
 
     protected static String orderJson(String templeCode, String date, String linesJson) {
+        return orderJson(templeCode, date, "9876543210", linesJson);
+    }
+
+    protected static String orderJson(String templeCode, String date, String phone, String linesJson) {
         return """
-                {"templeCode": "%s", "devoteeName": "Ravi Kumar", "phone": "9876543210",
+                {"templeCode": "%s", "devoteeName": "Ravi Kumar", "phone": "%s",
                  "collectionCounter": "Sannidhanam", "collectionDate": "%s", "lines": [%s]}
-                """.formatted(templeCode, date, linesJson);
+                """.formatted(templeCode, phone, date, linesJson);
+    }
+
+    /** Places an order that must succeed and returns its id. */
+    protected long placeOrderId(String json) throws Exception {
+        String response = placeOrder(json).andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        return ((Number) JsonPath.read(response, "$.id")).longValue();
     }
 
     protected static String line(long itemId, int quantity) {

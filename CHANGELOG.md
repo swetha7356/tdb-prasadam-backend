@@ -7,3 +7,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 - Base Spring Boot project with H2, Liquibase, Swagger UI and a JaCoCo coverage gate.
 - P1 Items and Orders API: manage prasadam items and place orders whose total the server calculates (#2).
+- P2 Order Search: paged search of a temple's orders by collection date, status and phone, backed by indexes (#4).

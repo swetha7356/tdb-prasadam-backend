@@ -1,5 +1,6 @@
 package com.tdb.prasadam.dto;
 
+import com.tdb.prasadam.entity.PhoneNumber;
 import com.tdb.prasadam.entity.TempleCode;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -14,7 +15,7 @@ public record OrderRequest(
         @NotBlank @Pattern(regexp = TempleCode.PATTERN, message = "must be 2-10 upper-case letters")
         String templeCode,
         @NotBlank @Size(max = 100) String devoteeName,
-        @NotBlank @Pattern(regexp = "^[6-9]\\d{9}$", message = "must be a 10-digit Indian mobile number")
+        @NotBlank @Pattern(regexp = PhoneNumber.PATTERN, message = "must be a 10-digit Indian mobile number")
         String phone,
         @NotBlank @Size(max = 50) String collectionCounter,
         @NotNull LocalDate collectionDate,
