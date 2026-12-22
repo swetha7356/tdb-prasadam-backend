@@ -57,6 +57,7 @@ public class OrderService {
         for (OrderLineRequest line : request.lines()) {
             PrasadamItem item = items.get(line.itemId());
             checkOrderable(item, line.itemId(), request.templeCode());
+            checkDailyLimit(item, line.quantity(), request.collectionDate());
             order.addLine(new OrderLine(item, line.quantity()));
         }
         return OrderResponse.from(orderRepository.save(order));
@@ -98,8 +99,21 @@ public class OrderService {
                         "Item " + line.itemId() + " appears more than once; use one line with a larger quantity");
             }
         }
-        return itemRepository.findAllById(itemIds).stream()
+        return itemRepository.findAllByIdForUpdate(itemIds).stream()
                 .collect(Collectors.toMap(PrasadamItem::getId, Function.identity()));
+    }
+
+    /** Runs while this transaction holds the item's row lock, so no other order can change the sum meanwhile. */
+    private void checkDailyLimit(PrasadamItem item, int quantity, LocalDate collectionDate) {
+        if (item.getDailyLimit() == null) {
+            return;
+        }
+        long alreadyOrdered = orderRepository.sumQuantity(item.getId(), collectionDate, OrderStatus.PLACED);
+        long remaining = item.getDailyLimit() - alreadyOrdered;
+        if (quantity > remaining) {
+            throw ApiException.conflict("DAILY_LIMIT_EXCEEDED", "Only " + Math.max(remaining, 0) + " "
+                    + item.getName() + " left for " + collectionDate + "; requested " + quantity);
+        }
     }
 
     private static void checkOrderable(PrasadamItem item, Long itemId, String templeCode) {
