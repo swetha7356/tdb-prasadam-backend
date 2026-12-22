@@ -24,7 +24,7 @@ Runs all tests and fails if line or branch coverage drops below 70% (`jacoco.min
 in `pom.xml`). Coverage report: `target/site/jacoco/index.html`.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs the same `./mvnw verify` on Java 21 for every push to `main`
-and every pull request into `main`; the coverage report is kept as the `jacoco-report` build artifact.
+and every pull request into `main`; test and coverage reports are kept as the `test-reports` build artifact.
 
 ## Conventions
 - Schema changes only through Liquibase (`src/main/resources/db/changelog/changes/`);
