@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - changeSet:
+      id: p4-1
+      author: candidate
+      comment: When an order was cancelled; index for the daily collection report by temple and time placed
+      changes:
+        - addColumn:
+            tableName: prasadam_order
+            columns:
+              - column: { name: cancelled_at, type: TIMESTAMP WITH TIME ZONE }
+        - createIndex:
+            tableName: prasadam_order
+            indexName: idx_order_temple_created
+            columns:
+              - column: { name: temple_code }
+              - column: { name: created_at }

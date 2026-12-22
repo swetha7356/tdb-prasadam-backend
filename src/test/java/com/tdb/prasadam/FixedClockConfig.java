@@ -1,7 +1,6 @@
 package com.tdb.prasadam;
 
 import com.tdb.prasadam.config.ClockConfig;
-import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
@@ -9,7 +8,10 @@ import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 
-/** Fixes "now" at 22 Dec 2026 10:00 IST so date rules give the same result on every run. */
+/**
+ * Fixes "now" at 22 Dec 2026 10:00 IST so date rules give the same result on every run.
+ * Tests that move the clock must put it back to {@link #NOW} afterwards.
+ */
 @TestConfiguration
 public class FixedClockConfig {
 
@@ -18,7 +20,7 @@ public class FixedClockConfig {
 
     @Bean
     @Primary
-    public Clock fixedClock() {
-        return Clock.fixed(NOW, ClockConfig.IST);
+    public MutableClock testClock() {
+        return new MutableClock(NOW, ClockConfig.IST);
     }
 }

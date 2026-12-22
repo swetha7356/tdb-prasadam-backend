@@ -10,7 +10,7 @@ import java.util.List;
 
 public record OrderResponse(Long id, String templeCode, String devoteeName, String phone, String collectionCounter,
                             LocalDate collectionDate, OrderStatus status, BigDecimal totalAmount, Instant createdAt,
-                            List<Line> lines) {
+                            Instant cancelledAt, List<Line> lines) {
 
     public record Line(Long itemId, String itemName, BigDecimal unitPrice, int quantity, BigDecimal lineTotal) {
 
@@ -23,6 +23,6 @@ public record OrderResponse(Long id, String templeCode, String devoteeName, Stri
     public static OrderResponse from(PrasadamOrder order) {
         return new OrderResponse(order.getId(), order.getTempleCode(), order.getDevoteeName(), order.getPhone(),
                 order.getCollectionCounter(), order.getCollectionDate(), order.getStatus(), order.getTotalAmount(),
-                order.getCreatedAt(), order.getLines().stream().map(Line::from).toList());
+                order.getCreatedAt(), order.getCancelledAt(), order.getLines().stream().map(Line::from).toList());
     }
 }

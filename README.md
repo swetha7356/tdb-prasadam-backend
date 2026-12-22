@@ -54,10 +54,18 @@ the quantity already on placed orders, and checks the limit in the same transact
 simultaneous online and counter orders and across several app instances. `DailyLimitApiTest` fires 20 simultaneous
 orders against a limit of 5 and checks exactly 5 succeed.
 
+## P4 – Cancellation and Daily Collection
+Staff cancel with `POST /orders/{id}/cancel` (allowed until the end of the collection date; cancelling twice returns
+the cancelled order). A cancelled order no longer counts towards the item's daily limit, so the quantity can be ordered
+again. Finance gets `GET /temples/{code}/reports/daily-collection?date=2026-12-22`: the total amount, the order
+count and quantity and amount per item for orders **placed** on that date in IST (00:00 to 24:00 Asia/Kolkata),
+excluding cancelled orders. Amounts are `NUMERIC`/`BigDecimal` sums of the prices saved on each order line, and the
+total is the sum of the item amounts, so it matches to the paisa.
+
 ## Problems and pull requests
 | # | Problem | PR |
 |---|---------|----|
 | P1 | Items and Orders API | [#2](https://github.com/swetha7356/tdb-prasadam-backend/pull/2) |
 | P2 | Order Search | [#4](https://github.com/swetha7356/tdb-prasadam-backend/pull/4) |
 | P3 | Daily Limits | [#6](https://github.com/swetha7356/tdb-prasadam-backend/pull/6) |
-| P4 | Cancellation and Daily Collection | _pending_ |
+| P4 | Cancellation and Daily Collection | [#8](https://github.com/swetha7356/tdb-prasadam-backend/pull/8) |
