@@ -1,0 +1,18 @@
+meta {
+  name: List temple items
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/temples/{{templeCode}}/items
+  body: none
+  auth: none
+}
+
+tests {
+  test("200 with the temple's items", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.be.an("array").that.is.not.empty;
+  });
+}

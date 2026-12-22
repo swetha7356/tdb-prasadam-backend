@@ -1,0 +1,31 @@
+meta {
+  name: Create Aravana with daily limit
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/temples/{{templeCode}}/items
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Aravana",
+    "price": 100.00,
+    "dailyLimit": 5
+  }
+}
+
+vars:post-response {
+  aravanaId: res.body.id
+}
+
+tests {
+  test("201 Created with a daily limit of 5", function() {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().dailyLimit).to.equal(5);
+    expect(res.getBody().active).to.equal(true);
+  });
+}

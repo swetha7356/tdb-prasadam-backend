@@ -1,0 +1,30 @@
+meta {
+  name: Create inactive Payasam
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/temples/{{templeCode}}/items
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Payasam",
+    "price": 80.00,
+    "active": false
+  }
+}
+
+vars:post-response {
+  payasamId: res.body.id
+}
+
+tests {
+  test("201 Created as inactive", function() {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().active).to.equal(false);
+  });
+}

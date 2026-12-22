@@ -1,0 +1,19 @@
+meta {
+  name: Get item
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/items/{{aravanaId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("200 with Aravana at 100.00", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().name).to.equal("Aravana");
+    expect(res.getBody().price).to.equal(100);
+  });
+}

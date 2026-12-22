@@ -1,0 +1,26 @@
+meta {
+  name: Update item without active flag
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/items/{{payasamId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Payasam",
+    "price": 85.00
+  }
+}
+
+tests {
+  test("200 and the item stays inactive when active is omitted", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().price).to.equal(85);
+    expect(res.getBody().active).to.equal(false);
+  });
+}
