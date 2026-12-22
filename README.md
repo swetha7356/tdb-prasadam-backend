@@ -46,10 +46,18 @@ pages never repeat or skip an order. Liquibase changeset `002` adds the indexes
 `(temple_code, collection_date, status, id)` and `(temple_code, phone, id)`, and `OrderSearchIndexTest` checks with
 `EXPLAIN` that both searches use them.
 
+## P3 – Daily Limits
+An item can have an optional `dailyLimit` (e.g. 500 tins of Aravana per collection date; omitted or `null` = no
+limit). An order that would take an item over its limit for that collection date is rejected with 409
+`DAILY_LIMIT_EXCEEDED`. Placing an order locks the ordered items' rows in the database (`SELECT ... FOR UPDATE`), adds up
+the quantity already on placed orders, and checks the limit in the same transaction, so the limit holds for
+simultaneous online and counter orders and across several app instances. `DailyLimitApiTest` fires 20 simultaneous
+orders against a limit of 5 and checks exactly 5 succeed.
+
 ## Problems and pull requests
 | # | Problem | PR |
 |---|---------|----|
 | P1 | Items and Orders API | [#2](https://github.com/swetha7356/tdb-prasadam-backend/pull/2) |
 | P2 | Order Search | [#4](https://github.com/swetha7356/tdb-prasadam-backend/pull/4) |
-| P3 | Daily Limits | _pending_ |
+| P3 | Daily Limits | [#6](https://github.com/swetha7356/tdb-prasadam-backend/pull/6) |
 | P4 | Cancellation and Daily Collection | _pending_ |
