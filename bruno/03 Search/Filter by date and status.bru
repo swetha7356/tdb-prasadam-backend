@@ -18,6 +18,7 @@ params:query {
 tests {
   test("P2: every row matches the collection date and status", function() {
     expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().content).to.not.be.empty;
     res.getBody().content.forEach(o => {
       expect(o.collectionDate).to.equal(bru.getVar("collectionDate"));
       expect(o.status).to.equal("PLACED");

@@ -1,0 +1,35 @@
+meta {
+  name: Place second order
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "templeCode": "{{templeCode}}",
+    "devoteeName": "Ravi Kumar",
+    "phone": "{{phone}}",
+    "collectionCounter": "Pamba",
+    "collectionDate": "{{collectionDate}}",
+    "lines": [
+      { "itemId": {{appamId}}, "quantity": 3 }
+    ]
+  }
+}
+
+vars:post-response {
+  secondOrderId: res.body.id
+}
+
+tests {
+  test("201: a second order, so the search has more than one page", function() {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().totalAmount).to.equal(150);
+  });
+}
