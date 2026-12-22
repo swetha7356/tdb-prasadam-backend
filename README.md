@@ -38,10 +38,18 @@ curl -X POST localhost:8080/temples/SBM/items -H "Content-Type: application/json
 curl -X POST localhost:8080/orders -H "Content-Type: application/json" -d '{"templeCode":"SBM","devoteeName":"Ravi","phone":"9876543210","collectionCounter":"Pamba","collectionDate":"2027-01-10","lines":[{"itemId":1,"quantity":2}]}'
 ```
 
+## P2 – Order Search
+Counter staff search a temple's orders with
+`GET /temples/{code}/orders?collectionDate=2027-01-10&status=PLACED&phone=9876543210&page=0&size=20`.
+All filters are optional; phone is an exact match. Results come in pages (`size` up to 100) sorted by order id, so
+pages never repeat or skip an order. Liquibase changeset `002` adds the indexes
+`(temple_code, collection_date, status, id)` and `(temple_code, phone, id)`, and `OrderSearchIndexTest` checks with
+`EXPLAIN` that both searches use them.
+
 ## Problems and pull requests
 | # | Problem | PR |
 |---|---------|----|
 | P1 | Items and Orders API | [#2](https://github.com/swetha7356/tdb-prasadam-backend/pull/2) |
-| P2 | Order Search | _pending_ |
+| P2 | Order Search | [#4](https://github.com/swetha7356/tdb-prasadam-backend/pull/4) |
 | P3 | Daily Limits | _pending_ |
 | P4 | Cancellation and Daily Collection | _pending_ |
