@@ -41,7 +41,8 @@ public class ItemService {
     @Transactional
     public ItemResponse update(Long id, ItemRequest request) {
         PrasadamItem item = findItem(id);
-        item.update(request.name().trim(), request.price(), request.activeOrDefault());
+        boolean active = request.active() == null ? item.isActive() : request.active();
+        item.update(request.name().trim(), request.price(), active);
         return ItemResponse.from(item);
     }
 

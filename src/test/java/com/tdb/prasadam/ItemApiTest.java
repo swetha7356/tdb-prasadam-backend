@@ -25,8 +25,14 @@ class ItemApiTest extends ApiTestSupport {
                 .andExpect(jsonPath("$.price").value(45.5))
                 .andExpect(jsonPath("$.active").value(false));
 
+        mockMvc.perform(put("/items/{id}", id).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\": \"Unniyappam\", \"price\": 50}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.active").value(false));
+
         mockMvc.perform(get("/items/{id}", id))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.price").value(50.0))
                 .andExpect(jsonPath("$.active").value(false));
     }
 

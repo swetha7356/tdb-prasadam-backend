@@ -12,7 +12,7 @@ public record ItemRequest(
         @NotNull @DecimalMin("0.01") @Digits(integer = 8, fraction = 2) BigDecimal price,
         Boolean active) {
 
-    /** A new or updated item is active unless the request says otherwise. */
+    /** A new item is active unless the request says otherwise. */
     public boolean activeOrDefault() {
         return active == null || active;
     }
