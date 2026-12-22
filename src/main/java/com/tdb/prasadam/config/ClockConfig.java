@@ -1,0 +1,18 @@
+package com.tdb.prasadam.config;
+
+import java.time.Clock;
+import java.time.ZoneId;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+/** Business days are counted in Indian Standard Time; tests replace this bean with a fixed clock. */
+@Configuration
+public class ClockConfig {
+
+    public static final ZoneId IST = ZoneId.of("Asia/Kolkata");
+
+    @Bean
+    public Clock clock() {
+        return Clock.system(IST);
+    }
+}
