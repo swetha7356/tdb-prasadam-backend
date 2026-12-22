@@ -1,0 +1,31 @@
+meta {
+  name: Invalid order rejected
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "templeCode": "{{templeCode}}",
+    "devoteeName": "",
+    "phone": "12345",
+    "collectionCounter": "Pamba",
+    "collectionDate": "{{collectionDate}}",
+    "lines": []
+  }
+}
+
+tests {
+  test("400 with the common error body listing each bad field", function() {
+    expect(res.getStatus()).to.equal(400);
+    expect(res.getBody().error).to.equal("VALIDATION_FAILED");
+    const fields = res.getBody().details.map(d => d.field);
+    expect(fields).to.include.members(["phone", "lines", "devoteeName"]);
+  });
+}

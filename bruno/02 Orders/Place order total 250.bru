@@ -1,0 +1,37 @@
+meta {
+  name: Place order total 250
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "templeCode": "{{templeCode}}",
+    "devoteeName": "Ravi Kumar",
+    "phone": "{{phone}}",
+    "collectionCounter": "Sannidhanam",
+    "collectionDate": "{{collectionDate}}",
+    "lines": [
+      { "itemId": {{aravanaId}}, "quantity": 2 },
+      { "itemId": {{appamId}}, "quantity": 1 }
+    ]
+  }
+}
+
+vars:post-response {
+  orderId: res.body.id
+}
+
+tests {
+  test("P1: 2 Aravana at 100 + 1 Appam at 50 = 250, calculated by the server", function() {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().totalAmount).to.equal(250);
+    expect(res.getBody().status).to.equal("PLACED");
+  });
+}
