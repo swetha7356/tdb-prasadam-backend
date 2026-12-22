@@ -7,6 +7,7 @@ import com.tdb.prasadam.dto.OrderSummary;
 import com.tdb.prasadam.dto.PageResponse;
 import com.tdb.prasadam.entity.OrderLine;
 import com.tdb.prasadam.entity.OrderStatus;
+import com.tdb.prasadam.entity.PhoneNumber;
 import com.tdb.prasadam.entity.PrasadamItem;
 import com.tdb.prasadam.entity.PrasadamOrder;
 import com.tdb.prasadam.entity.TempleCode;
@@ -32,7 +33,6 @@ import org.springframework.transaction.annotation.Transactional;
 public class OrderService {
 
     static final int MAX_PAGE_SIZE = 100;
-    private static final String PHONE_PATTERN = "^[6-9]\\d{9}$";
 
     private final OrderRepository orderRepository;
     private final ItemRepository itemRepository;
@@ -76,7 +76,7 @@ public class OrderService {
         if (!TempleCode.isValid(templeCode)) {
             throw ApiException.badRequest("INVALID_TEMPLE_CODE", "Temple code must be 2-10 upper-case letters");
         }
-        if (phone != null && !phone.matches(PHONE_PATTERN)) {
+        if (phone != null && !PhoneNumber.isValid(phone)) {
             throw ApiException.badRequest("INVALID_PARAMETER", "phone must be a 10-digit Indian mobile number");
         }
         if (page < 0 || size < 1 || size > MAX_PAGE_SIZE) {
