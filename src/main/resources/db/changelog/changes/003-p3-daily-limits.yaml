@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: p3-1
+      author: candidate
+      comment: Optional daily limit per item; index to sum an item's ordered quantity quickly
+      changes:
+        - addColumn:
+            tableName: prasadam_item
+            columns:
+              - column: { name: daily_limit, type: INT }
+        - sql:
+            sql: ALTER TABLE prasadam_item ADD CONSTRAINT ck_item_daily_limit_positive CHECK (daily_limit IS NULL OR daily_limit > 0);
+        - createIndex:
+            tableName: order_line
+            indexName: idx_order_line_item_order
+            columns:
+              - column: { name: item_id }
+              - column: { name: order_id }

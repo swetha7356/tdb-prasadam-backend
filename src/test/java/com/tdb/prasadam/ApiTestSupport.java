@@ -24,9 +24,14 @@ public abstract class ApiTestSupport {
     protected MockMvc mockMvc;
 
     protected long createItem(String templeCode, String name, String price, boolean active) throws Exception {
+        return createItem(templeCode, name, price, active, null);
+    }
+
+    protected long createItem(String templeCode, String name, String price, boolean active, Integer dailyLimit)
+            throws Exception {
         String body = """
-                {"name": "%s", "price": %s, "active": %s}
-                """.formatted(name, price, active);
+                {"name": "%s", "price": %s, "active": %s, "dailyLimit": %s}
+                """.formatted(name, price, active, dailyLimit);
         String json = mockMvc.perform(post("/temples/{code}/items", templeCode)
                         .contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isCreated())

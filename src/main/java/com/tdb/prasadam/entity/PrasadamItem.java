@@ -29,21 +29,31 @@ public class PrasadamItem {
     @Column(nullable = false)
     private boolean active;
 
+    /** Most that can be ordered for one collection date; null means no limit. */
+    @Column(name = "daily_limit")
+    private Integer dailyLimit;
+
     protected PrasadamItem() {
         // for JPA
     }
 
-    public PrasadamItem(String templeCode, String name, BigDecimal price, boolean active) {
+    public PrasadamItem(String templeCode, String name, BigDecimal price, boolean active, Integer dailyLimit) {
         this.templeCode = templeCode;
         this.name = name;
         this.price = price;
         this.active = active;
+        this.dailyLimit = dailyLimit;
     }
 
-    public void update(String name, BigDecimal price, boolean active) {
+    public void update(String name, BigDecimal price, boolean active, Integer dailyLimit) {
         this.name = name;
         this.price = price;
         this.active = active;
+        this.dailyLimit = dailyLimit;
+    }
+
+    public Integer getDailyLimit() {
+        return dailyLimit;
     }
 
     public Long getId() {

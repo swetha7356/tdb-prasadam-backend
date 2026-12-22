@@ -7,6 +7,7 @@ import java.time.Instant;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.PessimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -64,6 +65,14 @@ public class GlobalExceptionHandler {
     ResponseEntity<ErrorResponse> handleMethod(HttpRequestMethodNotSupportedException ex,
                                                HttpServletRequest request) {
         return build(HttpStatus.METHOD_NOT_ALLOWED, "METHOD_NOT_ALLOWED", ex.getMessage(), List.of(), request);
+    }
+
+    @ExceptionHandler(PessimisticLockingFailureException.class)
+    ResponseEntity<ErrorResponse> handleLockTimeout(PessimisticLockingFailureException ex,
+                                                    HttpServletRequest request) {
+        log.warn("Lock wait timed out on {}", request.getRequestURI());
+        return build(HttpStatus.SERVICE_UNAVAILABLE, "SERVICE_BUSY", "Too many orders at once; please retry",
+                List.of(), request);
     }
 
     @ExceptionHandler(Exception.class)
