@@ -1,0 +1,31 @@
+meta {
+  name: Order inactive item rejected
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "templeCode": "{{templeCode}}",
+    "devoteeName": "Ravi Kumar",
+    "phone": "{{phone}}",
+    "collectionCounter": "Pamba",
+    "collectionDate": "{{collectionDate}}",
+    "lines": [
+      { "itemId": {{payasamId}}, "quantity": 1 }
+    ]
+  }
+}
+
+tests {
+  test("P1: an order for an inactive item is rejected with 409", function() {
+    expect(res.getStatus()).to.equal(409);
+    expect(res.getBody().error).to.equal("ITEM_INACTIVE");
+  });
+}

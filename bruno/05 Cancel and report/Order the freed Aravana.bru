@@ -1,0 +1,30 @@
+meta {
+  name: Order the freed Aravana
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "templeCode": "{{templeCode}}",
+    "devoteeName": "Anand",
+    "phone": "9988776655",
+    "collectionCounter": "Sannidhanam",
+    "collectionDate": "{{collectionDate}}",
+    "lines": [
+      { "itemId": {{aravanaId}}, "quantity": 2 }
+    ]
+  }
+}
+
+tests {
+  test("P4: the cancelled order's 2 Aravana are available again", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

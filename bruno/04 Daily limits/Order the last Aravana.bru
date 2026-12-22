@@ -1,0 +1,30 @@
+meta {
+  name: Order the last Aravana
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "templeCode": "{{templeCode}}",
+    "devoteeName": "Lakshmi",
+    "phone": "9123456780",
+    "collectionCounter": "Pamba",
+    "collectionDate": "{{collectionDate}}",
+    "lines": [
+      { "itemId": {{aravanaId}}, "quantity": 1 }
+    ]
+  }
+}
+
+tests {
+  test("P3: limit 5 with 4 ordered, an order for 1 succeeds", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Search by phone
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/temples/{{templeCode}}/orders?phone={{phone}}&page=0&size=20
+  body: none
+  auth: none
+}
+
+params:query {
+  phone: {{phone}}
+  page: 0
+  size: 20
+}
+
+tests {
+  test("P2: only that devotee's orders come back", function() {
+    expect(res.getStatus()).to.equal(200);
+    const phones = res.getBody().content.map(o => o.phone);
+    expect(phones).to.not.be.empty;
+    phones.forEach(p => expect(p).to.equal(bru.getEnvVar("phone")));
+  });
+}

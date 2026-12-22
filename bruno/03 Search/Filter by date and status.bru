@@ -1,0 +1,27 @@
+meta {
+  name: Filter by date and status
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/temples/{{templeCode}}/orders?collectionDate={{collectionDate}}&status=PLACED
+  body: none
+  auth: none
+}
+
+params:query {
+  collectionDate: {{collectionDate}}
+  status: PLACED
+}
+
+tests {
+  test("P2: every row matches the collection date and status", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().content).to.not.be.empty;
+    res.getBody().content.forEach(o => {
+      expect(o.collectionDate).to.equal(bru.getVar("collectionDate"));
+      expect(o.status).to.equal("PLACED");
+    });
+  });
+}

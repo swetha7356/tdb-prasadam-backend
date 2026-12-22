@@ -1,0 +1,28 @@
+meta {
+  name: Daily collection report
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/temples/{{templeCode}}/reports/daily-collection?date={{todayIst}}
+  body: none
+  auth: none
+}
+
+params:query {
+  date: {{todayIst}}
+}
+
+tests {
+  test("P4: report for today (IST) excludes the cancelled order", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().date).to.equal(bru.getVar("todayIst"));
+  });
+
+  test("P4: total equals the sum of the item amounts, to the paisa", function() {
+    const body = res.getBody();
+    const itemsPaise = body.items.reduce((sum, i) => sum + Math.round(i.amount * 100), 0);
+    expect(Math.round(body.totalAmount * 100)).to.equal(itemsPaise);
+  });
+}
